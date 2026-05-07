@@ -1,0 +1,28 @@
+@model List<HelpDeskMvc.Models.Chamado>
+
+<h1>Chamados</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Titulo</th>
+            <th>Descrição</th>
+            <th>Status Code</th>
+            <th>Status</th>
+            <th>Data de Abertura</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var chamado in Model)
+        {
+            <tr>
+                <td>@chamado.Titulo</td>
+                <td>@chamado.Descricao</td>
+                <td>@chamado.StatusCode</td>
+                <td>@chamado.Status</td>
+                <td>@chamado.DataAbertura.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                <td><a asp-action="Detalhes" asp-route-id="@chamado.Id" class="btn btn-primary">Detalhes</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
