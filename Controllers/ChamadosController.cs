@@ -19,6 +19,18 @@ namespace HelpDeskMvc.Controllers
                 DataFechamento = null,
                 Detalhes = ""
             },
+
+            new Chamado
+            {
+                Id = 2,
+                Titulo = "Sistema lento",
+                Descricao = "o sistema apresenta o código de status 500.",
+                StatusCode = 500,
+                Status = "Aberto",
+                DataAbertura = DateTime.Now,
+                DataFechamento = null,
+                Detalhes = ""
+            }
         };
         public IActionResult Index()
         {
