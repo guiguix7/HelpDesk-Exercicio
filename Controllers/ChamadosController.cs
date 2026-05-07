@@ -30,6 +30,18 @@ namespace HelpDeskMvc.Controllers
                 DataAbertura = DateTime.Now,
                 DataFechamento = null,
                 Detalhes = ""
+            },
+
+            new Chamado
+            {
+                Id = 67,
+                Titulo = "Guilherme Pereira Andraz",
+                Descricao = "2ºDS.",
+                StatusCode = 200,
+                Status = "Aberto",
+                DataAbertura = DateTime.Now,
+                DataFechamento = null,
+                Detalhes = ""
             }
         };
         public IActionResult Index()
