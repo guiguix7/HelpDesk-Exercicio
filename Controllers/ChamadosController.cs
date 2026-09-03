@@ -1,67 +1,57 @@
-using Microsoft.AspNetCore.Mvc;
+using HelpDeskMvc.Data;
 using HelpDeskMvc.Models;
+using Microsoft.AspNetCore.Mvc;
 
 namespace HelpDeskMvc.Controllers
 {
     public class ChamadosController : Controller
     {
-        // Lista em memória (simula o banco de dados)
-        private static List<Chamado> chamados = new List<Chamado>
+        private readonly AppDbContext _context;
+
+        public ChamadosController(AppDbContext context)
         {
-            new Chamado
-            {
-                Id = 1,
-                Titulo = "Sistema normal",
-                Descricao = "o sistema apresenta o código de status 200.",
-                StatusCode = 200,
-                Status = "Aberto",
-                DataAbertura = DateTime.Now,
-                DataFechamento = null,
-                Detalhes = ""
-            },
+            _context = context;
+        }
 
-            new Chamado
-            {
-                Id = 2,
-                Titulo = "Sistema lento",
-                Descricao = "o sistema apresenta o código de status 500.",
-                StatusCode = 500,
-                Status = "Aberto",
-                DataAbertura = DateTime.Now,
-                DataFechamento = null,
-                Detalhes = ""
-            },
-
-            new Chamado
-            {
-                Id = 67,
-                Titulo = "Guilherme Pereira Andraz",
-                Descricao = "2ºDS.",
-                StatusCode = 200,
-                Status = "Aberto",
-                DataAbertura = DateTime.Now,
-                DataFechamento = null,
-                Detalhes = ""
-            }
-        };
         public IActionResult Index()
         {
+            var chamados = _context.Chamados
+                .OrderByDescending(c => c.DataAbertura)
+                .ToList();
+
             return View(chamados);
+        }
+
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Create(Chamado chamado)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(chamado);
+            }
+
+            chamado.DataAbertura = DateTime.Now;
+            _context.Chamados.Add(chamado);
+            _context.SaveChanges();
+
+            return RedirectToAction(nameof(Index));
         }
 
         public IActionResult Detalhes(int id)
         {
-            var chamado = chamados.FirstOrDefault(c => c.Id == id);
+            var chamado = _context.Chamados.FirstOrDefault(c => c.Id == id);
             if (chamado == null)
             {
                 return NotFound();
             }
+
             return View(chamado);
         }
-
-        // Controle do ID automático
-        //private static int contadorId = 2;
-
-        // listagem de chamados
     }
 }

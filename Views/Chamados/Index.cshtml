@@ -1,28 +1,55 @@
 @model List<HelpDeskMvc.Models.Chamado>
 
-<h1>Chamados</h1>
+@{
+    ViewData["Title"] = "Chamados";
+}
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Titulo</th>
-            <th>Descrição</th>
-            <th>Status Code</th>
-            <th>Status</th>
-            <th>Data de Abertura</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var chamado in Model)
-        {
-            <tr>
-                <td>@chamado.Titulo</td>
-                <td>@chamado.Descricao</td>
-                <td>@chamado.StatusCode</td>
-                <td>@chamado.Status</td>
-                <td>@chamado.DataAbertura.ToString("dd/MM/yyyy HH:mm:ss")</td>
-                <td><a asp-action="Detalhes" asp-route-id="@chamado.Id" class="btn btn-primary">Detalhes</a></td>
-            </tr>
-        }
-    </tbody>
-</table>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="mb-0">Chamados</h1>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">Novo chamado</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Título</th>
+                    <th>Descrição</th>
+                    <th>Status</th>
+                    <th>Código</th>
+                    <th>Data</th>
+                    <th class="text-center">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    @foreach (var chamado in Model)
+                    {
+                        <tr>
+                            <td>@chamado.Titulo</td>
+                            <td>@chamado.Descricao</td>
+                            <td>
+                                <span class="badge rounded-pill bg-info text-dark">@chamado.Status</span>
+                            </td>
+                            <td>@chamado.StatusCode</td>
+                            <td>@chamado.DataAbertura.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="text-center">
+                                <a asp-action="Detalhes" asp-route-id="@chamado.Id" class="btn btn-sm btn-outline-primary">Detalhes</a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">Nenhum chamado cadastrado.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

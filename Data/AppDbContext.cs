@@ -1,5 +1,5 @@
-using Microsoft.EntityFrameworkCore;
 using HelpDeskMvc.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace HelpDeskMvc.Data
 {
@@ -7,7 +7,6 @@ namespace HelpDeskMvc.Data
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {
-
         }
 
         public DbSet<Chamado> Chamados { get; set; }
